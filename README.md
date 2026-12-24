@@ -122,3 +122,7 @@ study-planner/
 ├── desktop.py          桌面端启动入口（Electron 壳）
 └── study-planner.spec  PyInstaller 打包配置
 ```
+
+## 许可证
+
+本项目基于 [MIT License](LICENSE) 开源。

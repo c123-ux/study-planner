@@ -1,0 +1,3 @@
+# 内置学习资料属于文档数据，不计入代码语言占比统计（GitHub Linguist 规则）
+backend/data/** linguist-documentation
+backend/data/** linguist-detectable=false
