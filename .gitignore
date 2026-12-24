@@ -1,0 +1,62 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# 配置与密钥：绝不提交
+backend/.env
+启动后端.bat
+
+# 上传的资料
+backend/uploads/
+
+# 前端
+node_modules/
+frontend/dist/
+
+# 打包产物
+build/
+dist/
+
+# 发布配置要进仓库（study-planner.spec），只忽略 PyInstaller 的临时产物
+*.manifest
+*.toc
+
+# 编辑器
+.vscode/
+.idea/
+
+# 本机运行时状态与日志（含自动生成的密钥，绝不提交）
+*.local.json
+*.log
+*.err
+
+# 仓库根的历史备份与临时验证物
+_backup_*/
+backups/
+test-results/
+ego-verify/
+.tmp_imgs/
+# 只忽略仓库根下的截图/快捷方式，前端资源里的图片要保留
+/*.png
+/*.lnk
+/*.mjs
+
+# 本机工作记录 / 调试脚本 / 内部文档（含本机路径、用户名、临时数据）
+.ctx_b205.md
+.graphflow/
+dist_new/
+最终验收报告.md
+参考图对照与补齐计划.md
+read_env.py
+_strip_scan_ui.py
+ocr_all.py
+ocr_ref.py
+restart-backend.ps1
+restart-backend.sh
+study-planner.config.json
+backend/_*.py
+
+# 抓取与设计过程资料（含外部来源信息与个人姓名，不进仓库）
+tools/
+branding/concepts/

@@ -1,0 +1,506 @@
+/* ============================================================
+   知页 StudyLeaf · 温暖纸质学习风
+   唯一色值来源见 frontend/DESIGN.md；本文件所有颜色只在此定义。
+   像一本在用的手册：米白纸面、浅褐卡纸、棕褐墨水、衬线标题。
+   ============================================================ */
+/* 全站数字使用等高无衬线字形（0-9、%、/、-、.），衬线仅保留给中文与字母 */
+@font-face {
+  font-family: 'SpNumeric';
+  src: local('Segoe UI'), local('Arial'), local('Microsoft YaHei');
+  unicode-range: U+0030-0039, U+0025, U+002F, U+002D, U+002E;
+}
+:root {
+  /* ---- 纸面与墨色 ---- */
+  --paper: #FFFDF8;          /* 卡片底：暖白纸 */
+  --paper-soft: #F5F1E8;     /* 页面底：暖米白 */
+  --paper-sink: #EDE6D6;     /* 浅褐卡纸 / 侧栏底 */
+  --sidebar: #EDE6D6;
+  --sidebar-active: #DCD2BC;
+  --line: #E0D7C4;           /* 1px 细线，无阴影 */
+  --line-soft: #E9E1D1;
+  --line-faint: #F0EADF;
+
+  /* ---- 文字 ---- */
+  --ink: #3D3428;            /* 主文字（深墨褐） */
+  --t1: #3D3428;
+  --t2: #8B7F6B;             /* 次文字 */
+  --t3: #A1967F;             /* 弱文字 */
+
+  /* ---- 强调（棕褐：按钮 / 进度 / 选中 / 书签线） ---- */
+  --accent: #8B6F47;
+  --accent-hover: #A98B60;
+  --accent-soft: #EFE6D4;
+  --accent-press: #6E5736;
+  /* Element Plus 的浅色阶：主题切换时整套跟着换 */
+  --accent-light-5: #C4AB88;
+  --accent-light-7: #DFCFB4;
+  --accent-light-8: #EBE0CD;
+  --accent-light-9: #F5EFE3;
+  --danger: #9E5B4E;
+  --placeholder: #B4A992;
+  --mask: rgba(61, 52, 40, 0.45);
+
+  /* ---- 状态墨点（只做小点，不铺面） ---- */
+  --dot-done: #4A6B5A;
+  --dot-todo: #A8703C;
+  --dot-doing: #8B6F47;
+  --dot-idle: #C4B9A4;
+
+  /* ---- 语义变体（纸面浅调，全部由此引用） ---- */
+  --paper-warm: #FFFCF4;      /* hover 微暖底 */
+  --row-hover: #FAF6EC;
+  --row-current: #FBF7EC;     /* 当前行 / 今日 */
+  --row-done: #F6F4EC;
+  --table-head: #F7F3EA;
+  --done-wash: #EAF0EA;
+  --done-line: #C6D6C9;
+  --scroll-thumb: #D6CBB4;
+  --scroll-thumb-hover: #BBAE92;
+  --rule-soft: #D9CFB9;
+
+  /* ---- 字体 ---- */
+  /* 数字强制走无衬线等高字形，避免 Georgia 旧式数字大小不一、歪歪扭扭 */
+  --font-serif: 'SpNumeric', Georgia, 'Noto Serif SC', 'Songti SC', serif;
+  --font-sans: system-ui, 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif;
+
+  /* ---- 间距 4px 网格 ---- */
+  --s1: 4px;  --s2: 8px;  --s3: 12px; --s4: 16px;
+  --s5: 20px; --s6: 24px; --s8: 32px; --s10: 40px;
+
+  /* ---- 圆角：卡片 12-16 / 按钮 8 / 小件 4 ---- */
+  --r-key: 4px;
+  --r-row: 8px;
+  --r-card: 14px;
+  --r-panel: 16px;
+
+  /* ---- 动效：一处、克制 ---- */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur: 140ms;
+
+  /* ---- 旧名兼容映射（--ink 语义＝强调，保持各页书签线/按钮不变） ---- */
+  --sp-blue: var(--accent);
+  --sp-blue-light: var(--accent-soft);
+  --sp-green: var(--dot-done);
+  --sp-green-light: #EAF0EA;
+  --sp-amber: var(--dot-todo);
+  --sp-amber-light: #F5EAD9;
+  --sp-text: var(--ink);
+  --sp-text-2: var(--t2);
+  --sp-text-3: var(--t3);
+  --sp-border: var(--line);
+  --sp-bg: var(--paper);
+  --sp-bg-soft: var(--paper-soft);
+  --sp-radius: var(--r-card);
+
+  /* ---- Element Plus 令牌覆盖 ---- */
+  --el-color-primary: var(--accent);
+  --el-color-primary-light-3: var(--accent-hover);
+  --el-color-primary-light-5: var(--accent-light-5);
+  --el-color-primary-light-7: var(--accent-light-7);
+  --el-color-primary-light-8: var(--accent-light-8);
+  --el-color-primary-light-9: var(--accent-light-9);
+  --el-color-primary-dark-2: var(--accent-press);
+  --el-color-success: var(--dot-done);
+  --el-color-warning: var(--dot-todo);
+  --el-color-danger: var(--danger);
+  --el-color-info: var(--t2);
+  --el-border-radius-base: 8px;
+  --el-border-radius-small: 4px;
+  --el-border-color: var(--line);
+  --el-border-color-light: var(--line-soft);
+  --el-border-color-lighter: var(--line-faint);
+  --el-text-color-primary: var(--ink);
+  --el-text-color-regular: var(--t2);
+  --el-text-color-secondary: var(--t3);
+  --el-text-color-placeholder: var(--placeholder);
+  --el-bg-color: var(--paper);
+  --el-bg-color-page: var(--paper-soft);
+  --el-bg-color-overlay: var(--paper);
+  --el-fill-color-blank: var(--paper);
+  --el-fill-color-light: var(--paper-sink);
+  --el-fill-color-lighter: var(--paper-soft);
+  --el-mask-color: var(--mask);
+  --el-font-family: system-ui, 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif;
+  --el-font-size-base: 14px;
+}
+
+/* ---------- 主题：默认「暖纸」= 上面 :root 的原始配色 ----------
+   切换方式：<html data-theme="ink-green">，由 stores/theme.ts 写入并持久化。
+   每套主题只重定义同一批变量，组件代码一律引用变量，不写死颜色。 */
+:root[data-theme='ink-green'] {
+  --paper: #FCFDFB; --paper-soft: #EFF4EE; --paper-sink: #E4EDE4;
+  --sidebar: #E4EDE4; --sidebar-active: #D3E2D3;
+  --line: #D5E1D4; --line-soft: #E2EBE1; --line-faint: #ECF2EB;
+  --ink: #26382C; --t1: #26382C; --t2: #5F7564; --t3: #85987C;
+  --accent: #2F6B4B; --accent-hover: #3D815C; --accent-soft: #DCEADB; --accent-press: #23523A;
+  --accent-light-5: #8FB89F; --accent-light-7: #BFD7C4; --accent-light-8: #D2E3D5; --accent-light-9: #E9F2EA;
+  --dot-done: #2F6B4B; --dot-todo: #B07A2E; --dot-doing: #4A8A63; --dot-idle: #B3C2AE;
+  --paper-warm: #F5FAF4; --row-hover: #F3F8F2; --row-current: #EDF5EC; --row-done: #F0F5EF;
+  --table-head: #F0F5EF; --done-wash: #E1EEE2; --done-line: #B4CDB7;
+  --scroll-thumb: #C3D3BF; --scroll-thumb-hover: #A5BBA0; --rule-soft: #C8D7C3;
+  --danger: #9E5B4E; --placeholder: #9DAD97; --mask: rgba(38, 56, 44, 0.45);
+}
+:root[data-theme='sea-navy'] {
+  --paper: #FDFDFF; --paper-soft: #EEF1F7; --paper-sink: #E2E8F3;
+  --sidebar: #E2E8F3; --sidebar-active: #D0DAEB;
+  --line: #D2DAE8; --line-soft: #E0E6F0; --line-faint: #EBEFF6;
+  --ink: #1E2A42; --t1: #1E2A42; --t2: #56647E; --t3: #7D8AA1;
+  --accent: #27477E; --accent-hover: #345A97; --accent-soft: #DCE4F1; --accent-press: #1A335C;
+  --accent-light-5: #8AA0C1; --accent-light-7: #BCC9DE; --accent-light-8: #D0DAE9; --accent-light-9: #E8EDF6;
+  --dot-done: #3F6A74; --dot-todo: #A8703C; --dot-doing: #27477E; --dot-idle: #B7C0CE;
+  --paper-warm: #F7F9FD; --row-hover: #F5F8FD; --row-current: #EFF3FA; --row-done: #F2F5F9;
+  --table-head: #F2F5F9; --done-wash: #E3EDEA; --done-line: #B5CBC8;
+  --scroll-thumb: #BFC9D8; --scroll-thumb-hover: #9FADC3; --rule-soft: #C5CFDF;
+  --danger: #9E5B4E; --placeholder: #98A3B5; --mask: rgba(30, 42, 66, 0.45);
+}
+:root[data-theme='terracotta'] {
+  --paper: #FFFDFB; --paper-soft: #F6F0EB; --paper-sink: #EFE3DA;
+  --sidebar: #EFE3DA; --sidebar-active: #E4D1C4;
+  --line: #E3D4C7; --line-soft: #EDE1D6; --line-faint: #F3EAE2;
+  --ink: #3A2A22; --t1: #3A2A22; --t2: #7E6356; --t3: #9C8476;
+  --accent: #A4553A; --accent-hover: #B96A4E; --accent-soft: #F0DDD2; --accent-press: #7F3F28;
+  --accent-light-5: #D29A85; --accent-light-7: #E5C4B5; --accent-light-8: #EED4C8; --accent-light-9: #F7E9E1;
+  --dot-done: #4A6B5A; --dot-todo: #B07A2E; --dot-doing: #A4553A; --dot-idle: #C9B5A8;
+  --paper-warm: #FDF8F4; --row-hover: #FBF5F0; --row-current: #F8EFE8; --row-done: #F7F1EC;
+  --table-head: #F7F1EC; --done-wash: #EAF0EA; --done-line: #C6D6C9;
+  --scroll-thumb: #D3BFAF; --scroll-thumb-hover: #B9A08C; --rule-soft: #D8C4B4;
+  --danger: #9E5B4E; --placeholder: #AC9585; --mask: rgba(58, 42, 34, 0.45);
+}
+:root[data-theme='grey-lilac'] {
+  --paper: #FEFDFF; --paper-soft: #F2F0F6; --paper-sink: #E9E5F0;
+  --sidebar: #E9E5F0; --sidebar-active: #DAD3E7;
+  --line: #DCD6E6; --line-soft: #E8E3EF; --line-faint: #F0ECF5;
+  --ink: #2E2738; --t1: #2E2738; --t2: #6B6178; --t3: #918799;
+  --accent: #5D4B7A; --accent-hover: #705D91; --accent-soft: #E5DEF0; --accent-press: #473A5E;
+  --accent-light-5: #A697BA; --accent-light-7: #CBC1D9; --accent-light-8: #DAD3E6; --accent-light-9: #EFEBF5;
+  --dot-done: #4A6B5A; --dot-todo: #A8703C; --dot-doing: #5D4B7A; --dot-idle: #BFB7C6;
+  --paper-warm: #F9F7FC; --row-hover: #F7F5FA; --row-current: #F2EEF8; --row-done: #F4F2F7;
+  --table-head: #F4F2F7; --done-wash: #EAF0EA; --done-line: #C6D6C9;
+  --scroll-thumb: #C7BFD2; --scroll-thumb-hover: #ABA0BC; --rule-soft: #CFC7DA;
+  --danger: #9E5B4E; --placeholder: #A79EB0; --mask: rgba(46, 39, 56, 0.45);
+}
+:root[data-theme='mono'] {
+  --paper: #FFFFFF; --paper-soft: #F4F4F3; --paper-sink: #ECECEA;
+  --sidebar: #ECECEA; --sidebar-active: #DEDEDB;
+  --line: #DEDEDB; --line-soft: #E9E9E6; --line-faint: #F1F1EF;
+  --ink: #1C1C1A; --t1: #1C1C1A; --t2: #5C5C58; --t3: #86867F;
+  --accent: #2B2B28; --accent-hover: #43433E; --accent-soft: #E8E8E4; --accent-press: #111110;
+  --accent-light-5: #8F8F8B; --accent-light-7: #C2C2BE; --accent-light-8: #D4D4D0; --accent-light-9: #EAEAE7;
+  --dot-done: #4A6B5A; --dot-todo: #A8703C; --dot-doing: #2B2B28; --dot-idle: #C0C0BA;
+  --paper-warm: #FAFAF9; --row-hover: #F7F7F6; --row-current: #F0F0EE; --row-done: #F3F3F1;
+  --table-head: #F3F3F1; --done-wash: #EAF0EA; --done-line: #C6D6C9;
+  --scroll-thumb: #C6C6C1; --scroll-thumb-hover: #A8A8A2; --rule-soft: #D0D0CB;
+  --danger: #9E5B4E; --placeholder: #A3A39C; --mask: rgba(28, 28, 26, 0.45);
+}
+:root[data-theme='celadon'] {
+  --paper: #FDFFFE; --paper-soft: #EEF5F2; --paper-sink: #E0EDE7;
+  --sidebar: #E0EDE7; --sidebar-active: #CCE1D8;
+  --line: #D0E0D9; --line-soft: #DFEBE5; --line-faint: #EBF2EE;
+  --ink: #20332C; --t1: #20332C; --t2: #5A7068; --t3: #81968D;
+  --accent: #2E6B5A; --accent-hover: #3B826E; --accent-soft: #D8E9E2; --accent-press: #215041;
+  --accent-light-5: #8AB4A5; --accent-light-7: #BCD6CB; --accent-light-8: #CFE2D9; --accent-light-9: #E8F2ED;
+  --dot-done: #2E6B5A; --dot-todo: #B07A2E; --dot-doing: #3E8A72; --dot-idle: #B2C5BC;
+  --paper-warm: #F6FBF8; --row-hover: #F4FAF7; --row-current: #EDF6F1; --row-done: #F0F7F3;
+  --table-head: #F0F7F3; --done-wash: #E0EFE7; --done-line: #B2CDBF;
+  --scroll-thumb: #BED2C8; --scroll-thumb-hover: #A0BAAD; --rule-soft: #C4D6CC;
+  --danger: #9E5B4E; --placeholder: #94A89E; --mask: rgba(32, 51, 44, 0.45);
+}
+:root[data-theme='cocoa'] {
+  --paper: #FFFDF9; --paper-soft: #F5EEE4; --paper-sink: #EBDDCA;
+  --sidebar: #EBDDCA; --sidebar-active: #DEC9AD;
+  --line: #E0D1BC; --line-soft: #EBDFCE; --line-faint: #F2E9DC;
+  --ink: #372A1E; --t1: #372A1E; --t2: #7A6552; --t3: #9A8672;
+  --accent: #7A5533; --accent-hover: #8F6842; --accent-soft: #EBDCC8; --accent-press: #5C3F24;
+  --accent-light-5: #B99A78; --accent-light-7: #D8C3AA; --accent-light-8: #E3D3BF; --accent-light-9: #F3EADF;
+  --dot-done: #4A6B5A; --dot-todo: #A8703C; --dot-doing: #7A5533; --dot-idle: #C6B49E;
+  --paper-warm: #FCF8F1; --row-hover: #FAF5EC; --row-current: #F6EFE3; --row-done: #F6F1E9;
+  --table-head: #F6F1E9; --done-wash: #EAF0EA; --done-line: #C6D6C9;
+  --scroll-thumb: #D1BE A4; --scroll-thumb-hover: #B9A184; --rule-soft: #D6C3AB;
+  --danger: #9E5B4E; --placeholder: #A99580; --mask: rgba(55, 42, 30, 0.45);
+}
+:root[data-theme='rose'] {
+  --paper: #FFFDFD; --paper-soft: #F7F0F1; --paper-sink: #F0E2E5;
+  --sidebar: #F0E2E5; --sidebar-active: #E4CDC2;
+  --line: #E5D4D7; --line-soft: #EEE1E3; --line-faint: #F4EBEC;
+  --ink: #3A262B; --t1: #3A262B; --t2: #7E5C64; --t3: #9C7E85;
+  --accent: #98525F; --accent-hover: #AC6472; --accent-soft: #F0DDE1; --accent-press: #7A3F4A;
+  --accent-light-5: #CB94A0; --accent-light-7: #E0C0C7; --accent-light-8: #E9D1D6; --accent-light-9: #F6E8EB;
+  --dot-done: #4A6B5A; --dot-todo: #A8703C; --dot-doing: #98525F; --dot-idle: #C9B3B8;
+  --paper-warm: #FDF8F9; --row-hover: #FBF5F6; --row-current: #F8EEF0; --row-done: #F7F1F2;
+  --table-head: #F7F1F2; --done-wash: #EAF0EA; --done-line: #C6D6C9;
+  --scroll-thumb: #D3BEC3; --scroll-thumb-hover: #B9A0A6; --rule-soft: #D8C3C8;
+  --danger: #9E5B4E; --placeholder: #AC949A; --mask: rgba(58, 38, 43, 0.45);
+}
+:root[data-theme='midnight'] {
+  --paper: #1B1F26; --paper-soft: #14171C; --paper-sink: #242A33;
+  --sidebar: #171A20; --sidebar-active: #2A313C;
+  --line: #2C333E; --line-soft: #232932; --line-faint: #1E232B;
+  --ink: #E8E4D9; --t1: #E8E4D9; --t2: #9BA1AA; --t3: #6E7580;
+  --accent: #C9A15B; --accent-hover: #D8B370; --accent-soft: #33302A; --accent-press: #A8843F;
+  --accent-light-5: #8A7144; --accent-light-7: #5C5138; --accent-light-8: #453D2D; --accent-light-9: #2A2721;
+  --dot-done: #7FAE8F; --dot-todo: #D8A45A; --dot-doing: #C9A15B; --dot-idle: #4A505A;
+  --paper-warm: #20252D; --row-hover: #20252D; --row-current: #262B33; --row-done: #1D2229;
+  --table-head: #1D2229; --done-wash: #22302A; --done-line: #35503F;
+  --scroll-thumb: #3A414C; --scroll-thumb-hover: #4C5562; --rule-soft: #353C46;
+  --danger: #D07A6B; --placeholder: #5F6670; --mask: rgba(0, 0, 0, 0.6);
+}
+
+* { box-sizing: border-box; }
+
+html, body, #app { height: 100%; max-height: 100%; margin: 0; padding: 0; overflow: hidden; }
+/* KaTeX 的 MathML 无障碍副本用 absolute 定位，会撑大根滚动高度导致整页可下拉；
+   视觉呈现由 .katex-html 完成，隐藏该副本不影响公式显示。 */
+.katex-mathml { display: none !important; }
+
+body {
+  font-family: var(--font-sans);
+  color: var(--ink);
+  background: var(--paper-soft);
+  font-size: 14px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+a { color: var(--accent); text-decoration: none; }
+
+/* 纸质表面：文本选中与焦点环也主题化 */
+::selection { background: var(--accent-soft); color: var(--ink); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* ---------- 衬线标题：手册感 ---------- */
+h1, h2, h3,
+.sp-page-title,
+.form-title,
+.headline,
+.card-head-title,
+.brand-name,
+.logo-text,
+.stat-num,
+.streak-num,
+.rv-title,
+.goal-title,
+.group-title {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  color: var(--ink);
+}
+
+/* ---------- Signature：书签线 ---------- */
+.bookmark-line { position: relative; }
+.bookmark-line::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 2px;
+  background: var(--accent);
+  border-radius: 1px;
+}
+
+/* ---------- 状态墨点 ---------- */
+.dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  display: inline-block;
+  flex: none;
+}
+.dot-todo { background: var(--dot-todo); }
+.dot-done { background: var(--dot-done); }
+.dot-doing { background: var(--dot-doing); }
+.dot-idle { background: var(--dot-idle); }
+
+/* ---------- 卡片：暖白纸 + 1px 细线，无阴影 ---------- */
+.sp-card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--r-card);
+  padding: var(--s5);
+}
+
+.sp-card-title {
+  font-size: 14px;
+  font-weight: 600;
+  font-family: var(--font-serif);
+  color: var(--ink);
+  margin: 0 0 var(--s3);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s2);
+}
+
+.sp-muted { color: var(--t3); font-size: 12px; }
+.sp-sub { color: var(--t2); font-size: 14px; }
+
+/* ---------- 页面标题区 ---------- */
+.sp-page-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: var(--s5);
+  gap: var(--s4);
+  flex-wrap: wrap;
+}
+.sp-page-title {
+  font-size: 28px;
+  margin: 0;
+  letter-spacing: 0;
+}
+.sp-page-desc {
+  color: var(--t2);
+  font-size: 14px;
+  margin: var(--s1) 0 0;
+}
+
+/* ---------- Element Plus 收敛 ---------- */
+.el-card {
+  border-radius: var(--r-card) !important;
+  border-color: var(--line) !important;
+  box-shadow: none !important;
+  background: var(--paper) !important;
+}
+.el-button { font-weight: 500; }
+.el-button--primary {
+  --el-button-bg-color: var(--accent);
+  --el-button-border-color: var(--accent);
+  --el-button-hover-bg-color: var(--accent-hover);
+  --el-button-hover-border-color: var(--accent-hover);
+  --el-button-active-bg-color: var(--accent-press);
+  --el-button-active-border-color: var(--accent-press);
+}
+.el-input__wrapper,
+.el-select__wrapper,
+.el-textarea__inner {
+  background: var(--paper) !important;
+  box-shadow: 0 0 0 1px var(--line) inset !important;
+}
+.el-input__wrapper:hover,
+.el-select__wrapper:hover { box-shadow: 0 0 0 1px var(--accent) inset !important; }
+.el-table {
+  --el-table-border-color: var(--line-soft);
+  --el-table-bg-color: var(--paper);
+  --el-table-tr-bg-color: var(--paper);
+  --el-table-header-bg-color: var(--table-head);
+  --el-table-row-hover-bg-color: var(--row-hover);
+}
+.el-table th.el-table__cell {
+  font-weight: 600 !important;
+  font-size: 12px;
+  color: var(--t2) !important;
+}
+.el-table td.el-table__cell { font-size: 14px; }
+.el-tag {
+  border-radius: var(--r-key);
+  border: 1px solid var(--line) !important;
+  background: var(--paper-sink) !important;
+  color: var(--t2) !important;
+  font-weight: 500;
+}
+
+/* 计划表：当前行 = 夹了书签的那一页 */
+.el-table .row-current > td.el-table__cell { background: var(--row-current) !important; }
+.el-table .row-current > td.el-table__cell:first-child {
+  box-shadow: inset 2px 0 0 0 var(--accent);
+}
+.el-table .row-done > td.el-table__cell { background: var(--row-done) !important; }
+
+/* ---------- 弹窗：暖白纸 ---------- */
+.el-dialog,
+.el-message-box,
+.el-popper.is-light,
+.el-select-dropdown,
+.el-dropdown__popper,
+.el-picker-panel,
+.el-drawer {
+  background: var(--paper) !important;
+  border: 1px solid var(--line) !important;
+  border-radius: var(--r-panel) !important;
+  box-shadow: 0 12px 32px rgba(61, 52, 40, 0.10) !important;
+}
+
+/* 暗色下弹层阴影改用纯黑，避免发灰 */
+:root[data-theme='midnight'] .el-dialog,
+:root[data-theme='midnight'] .el-message-box,
+:root[data-theme='midnight'] .el-popper.is-light,
+:root[data-theme='midnight'] .el-select-dropdown,
+:root[data-theme='midnight'] .el-dropdown__popper {
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45) !important;
+}
+
+/* 下拉选项 / 下拉菜单 / 表格内嵌等表面统一跟随主题 */
+.el-select-dropdown__item.is-hovering { background: var(--row-hover) !important; }
+.el-select-dropdown__item.is-selected { color: var(--accent) !important; }
+.el-dropdown-menu__item:not(.is-disabled):hover {
+  background: var(--row-hover) !important;
+  color: var(--accent) !important;
+}
+.el-pagination {
+  --el-pagination-bg-color: transparent;
+  --el-pagination-button-disabled-bg-color: transparent;
+  --el-pagination-hover-color: var(--accent);
+}
+.el-loading-mask { background-color: var(--mask) !important; }
+.el-empty__description p { color: var(--t2); }
+.el-message { border-color: var(--line); }
+.el-tabs__item { color: var(--t2); }
+.el-tabs__item.is-active { color: var(--accent); }
+.el-tabs__active-bar { background-color: var(--accent); }
+.el-tabs__nav-wrap::after { background-color: var(--line-soft); }
+.el-message-box__title,
+.el-dialog__title { font-family: var(--font-serif); font-weight: 600; color: var(--ink); }
+
+/* ---------- 滚动条：褐色调 ---------- */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-thumb { background: var(--scroll-thumb); border-radius: var(--r-key); }
+::-webkit-scrollbar-thumb:hover { background: var(--scroll-thumb-hover); }
+::-webkit-scrollbar-track { background: transparent; }
+
+/* ---------- 今日任务行：细分隔线分组，不做卡片套卡片 ---------- */
+.task-row {
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+  padding: var(--s3) var(--s3);
+  border-bottom: 1px solid var(--line-soft);
+  transition: background var(--dur) var(--ease);
+}
+.task-row:last-child { border-bottom: none; }
+.task-row:hover { background: var(--row-hover); }
+.task-row.is-today { background: var(--row-current); }
+.task-title { flex: 1; font-size: 14px; color: var(--ink); }
+.task-title.done { color: var(--t3); text-decoration: line-through; }
+
+/* ---------- 标签中性：颜色只留给状态墨点 ---------- */
+.el-tag--primary,
+.el-tag--success,
+.el-tag--warning,
+.el-tag--info,
+.el-tag--danger {
+  background-color: var(--paper-sink) !important;
+  border-color: var(--line) !important;
+  color: var(--t2) !important;
+}
+
+/* 重要度：墨点密度，不靠颜色 */
+.imp {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  margin-right: var(--s1);
+  vertical-align: middle;
+}
+.imp i {
+  width: 4px; height: 4px;
+  border-radius: 50%;
+  background: var(--rule-soft);
+  display: inline-block;
+}
+.imp i.on { background: var(--accent); }
+
+/* ---------- 图标统一 ---------- */
+.el-icon { font-size: 14px; }
+.el-menu-item .el-icon { font-size: 16px; }
+.el-button .el-icon { font-size: 14px; }
+.el-input__prefix-inner .el-icon,
+.el-input__suffix-inner .el-icon,
+.el-select .el-icon { font-size: 14px; }

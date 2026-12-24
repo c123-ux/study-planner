@@ -1,0 +1,150 @@
+{
+  "pages": [
+    {
+      "path": "pages/index/index",
+      "style": {
+        "navigationBarTitleText": "首页",
+        "navigationBarBackgroundColor": "#FFFDF8",
+        "navigationBarTextStyle": "black",
+        "backgroundColor": "#F5F1E8",
+        "enablePullDownRefresh": true
+      }
+    },
+    {
+      "path": "pages/plans/index",
+      "style": {
+        "navigationBarTitleText": "学习计划",
+        "navigationBarBackgroundColor": "#FFFDF8",
+        "navigationBarTextStyle": "black",
+        "backgroundColor": "#F5F1E8",
+        "enablePullDownRefresh": true
+      }
+    },
+    {
+      "path": "pages/checkins/index",
+      "style": {
+        "navigationBarTitleText": "每日任务打卡",
+        "navigationBarBackgroundColor": "#FFFDF8",
+        "navigationBarTextStyle": "black",
+        "backgroundColor": "#F5F1E8",
+        "enablePullDownRefresh": true
+      }
+    },
+    {
+      "path": "pages/learn/index",
+      "style": {
+        "navigationBarTitleText": "学习中心",
+        "navigationBarBackgroundColor": "#FFFDF8",
+        "navigationBarTextStyle": "black",
+        "backgroundColor": "#F5F1E8",
+        "enablePullDownRefresh": true
+      }
+    },
+    {
+      "path": "pages/chat/index",
+      "style": {
+        "navigationBarTitleText": "AI 助手",
+        "navigationBarBackgroundColor": "#FFFDF8",
+        "navigationBarTextStyle": "black",
+        "backgroundColor": "#F5F1E8"
+      }
+    },
+    {
+      "path": "pages/login/index",
+      "style": {
+        "navigationBarTitleText": "登录",
+        "navigationBarBackgroundColor": "#FFFDF8",
+        "navigationBarTextStyle": "black",
+        "backgroundColor": "#F5F1E8"
+      }
+    },
+    {
+      "path": "pages/goals/index",
+      "style": {
+        "navigationBarTitleText": "学习目标",
+        "navigationBarBackgroundColor": "#FFFDF8",
+        "navigationBarTextStyle": "black",
+        "backgroundColor": "#F5F1E8",
+        "enablePullDownRefresh": true
+      }
+    },
+    {
+      "path": "pages/materials/index",
+      "style": {
+        "navigationBarTitleText": "学习资料",
+        "navigationBarBackgroundColor": "#FFFDF8",
+        "navigationBarTextStyle": "black",
+        "backgroundColor": "#F5F1E8",
+        "enablePullDownRefresh": true
+      }
+    },
+    {
+      "path": "pages/reviews/index",
+      "style": {
+        "navigationBarTitleText": "AI阶段复盘",
+        "navigationBarBackgroundColor": "#FFFDF8",
+        "navigationBarTextStyle": "black",
+        "backgroundColor": "#F5F1E8",
+        "enablePullDownRefresh": true
+      }
+    },
+    {
+      "path": "pages/study/index",
+      "style": {
+        "navigationBarTitleText": "知识点学习",
+        "navigationBarBackgroundColor": "#FFFDF8",
+        "navigationBarTextStyle": "black",
+        "backgroundColor": "#F5F1E8"
+      }
+    },
+    {
+      "path": "pages/models/index",
+      "style": {
+        "navigationBarTitleText": "AI模型配置",
+        "navigationBarBackgroundColor": "#FFFDF8",
+        "navigationBarTextStyle": "black",
+        "backgroundColor": "#F5F1E8",
+        "enablePullDownRefresh": true
+      }
+    },
+    {
+      "path": "pages/logs/index",
+      "style": {
+        "navigationBarTitleText": "AI调用日志",
+        "navigationBarBackgroundColor": "#FFFDF8",
+        "navigationBarTextStyle": "black",
+        "backgroundColor": "#F5F1E8",
+        "enablePullDownRefresh": true
+      }
+    },
+    {
+      "path": "pages/admin/index",
+      "style": {
+        "navigationBarTitleText": "管理后台",
+        "navigationBarBackgroundColor": "#FFFDF8",
+        "navigationBarTextStyle": "black",
+        "backgroundColor": "#F5F1E8",
+        "enablePullDownRefresh": true
+      }
+    }
+  ],
+  "tabBar": {
+    "color": "#A1967F",
+    "selectedColor": "#8B6F47",
+    "backgroundColor": "#FFFDF8",
+    "borderStyle": "black",
+    "list": [
+      { "pagePath": "pages/index/index", "text": "首页" },
+      { "pagePath": "pages/plans/index", "text": "学习计划" },
+      { "pagePath": "pages/checkins/index", "text": "每日任务打卡" },
+      { "pagePath": "pages/learn/index", "text": "学习中心" },
+      { "pagePath": "pages/chat/index", "text": "AI 助手" }
+    ]
+  },
+  "globalStyle": {
+    "navigationBarTextStyle": "black",
+    "navigationBarTitleText": "知页 StudyLeaf",
+    "navigationBarBackgroundColor": "#FFFDF8",
+    "backgroundColor": "#F5F1E8"
+  }
+}
